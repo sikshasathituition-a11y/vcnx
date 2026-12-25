@@ -32,7 +32,7 @@
       background: linear-gradient(180deg, var(--blue-light-bg) 0%, var(--white) 50%, var(--blue-light-bg) 100%);
       min-height: 100vh;
       line-height: 1.6;
-      padding: 20px 0 50px;
+      padding: 20px 0 60px;
     }
     a { text-decoration: none; color: inherit; }
     .container { width: 92%; max-width: 1120px; margin: 0 auto; }
@@ -171,10 +171,102 @@
     }
     .doc-link-btn:hover { background: var(--blue-primary); color: var(--white); }
 
+    /* =============================================================== */
+    /* VACANCY FOR ME SECTION                                          */
+    /* =============================================================== */
+    .vfm-section {
+      margin-top: 26px;
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 2px solid var(--blue-primary);
+      border-top: 6px solid var(--dark-yellow-mid);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .vfm-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .vfm-filters {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .vfm-filters input, .vfm-filters select {
+      flex: 1; min-width: 170px; padding: 10px 13px; border: 1.5px solid var(--blue-soft-border);
+      border-radius: 9px; font-size: 0.92rem; background: var(--white); font-family: inherit; outline: none;
+    }
+    .vfm-filters input:focus, .vfm-filters select:focus { border-color: var(--blue-primary); }
+
+    .vfm-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px;
+    }
+    .vfm-card {
+      background: var(--white);
+      border: 1.5px solid var(--blue-soft-border);
+      border-top: 5px solid var(--blue-primary);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .vfm-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .vfm-card.booked { opacity: 0.78; border-top-color: #94a3b8; }
+    .vfm-card.matched { border-color: var(--dark-yellow-mid); border-top-color: var(--dark-yellow-mid); }
+
+    .vfm-code {
+      font-weight: 800; color: var(--blue-dark); background: var(--blue-light-bg);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.88rem; border: 1px solid var(--blue-soft-border);
+    }
+    .vfm-match-pill {
+      background: var(--dark-yellow-bg); color: var(--dark-yellow); border: 1px solid var(--dark-yellow-mid);
+      padding: 3px 9px; border-radius: 99px; font-size: 0.73rem; font-weight: 800;
+    }
+    .vfm-booked-pill {
+      background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+      padding: 3px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
+    }
+    .vfm-rows { margin: 12px 0 16px; font-size: 0.86rem; display: grid; gap: 6px; }
+    .vfm-row {
+      display: flex; justify-content: space-between; gap: 10px;
+      background: #f8fafc; padding: 6px 10px; border-radius: 7px;
+    }
+    .vfm-row span:first-child { color: var(--text-muted); font-weight: 600; }
+    .vfm-row span:last-child { color: var(--text-dark); font-weight: 700; text-align: right; }
+
+    /* Applied Chips inside Profile */
+    .applied-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      padding: 4px 11px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin: 3px 4px 3px 0;
+    }
+
+    /* Confirm Apply Modal (Read-Only Profile Summary) */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: var(--white); border: 2.5px solid var(--blue-primary); border-top: 6px solid var(--dark-yellow-mid);
+      border-radius: 16px; max-width: 500px; width: 100%; padding: 26px; position: relative;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3); max-height: 92vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%;
+      background: var(--blue-light-bg); border: 1.5px solid var(--blue-primary); color: var(--blue-dark);
+      font-weight: 700; cursor: pointer; font-size: 1.1rem;
+    }
+
     .status-alert { display: none; margin-top: 14px; padding: 13px 16px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; }
     .status-alert.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .status-alert.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .status-alert.info { display: block; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--blue-dark); color: #fff;
+      padding: 14px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.28); z-index: 3000; display: none;
+    }
 
     @media (max-width: 860px) {
       .form-grid-2, .form-grid-4, .profile-grid { grid-template-columns: 1fr; }
@@ -189,7 +281,7 @@
 <body>
 
   <div class="container">
-    <!-- Top Header (Teacher Only) -->
+    <!-- Top Header -->
     <div class="top-action-row">
       <div class="brand-title">🎓 Pokhara Home Tuition — Teacher Portal</div>
       <div class="contact-pill">
@@ -205,8 +297,9 @@
         ✔ Google Email Verified: <strong id="barUserEmail">-</strong>
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-yellow-accent" style="padding: 6px 14px; font-size: 0.82rem;" onclick="scrollToVacancyForMe()">🎯 Vacancy For Me</button>
         <button type="button" class="btn btn-blue-border" style="padding: 6px 14px; font-size: 0.82rem;" onclick="loadTeacherFromSheet()">🔄 Refresh Profile</button>
-        <button type="button" class="btn btn-yellow-accent" style="padding: 6px 14px; font-size: 0.82rem;" onclick="handleGoogleSignOut()">Sign Out</button>
+        <button type="button" class="btn btn-blue-solid" style="padding: 6px 14px; font-size: 0.82rem;" onclick="handleGoogleSignOut()">Sign Out</button>
       </div>
     </div>
 
@@ -218,11 +311,10 @@
       <div id="viewLogin" style="text-align: center; padding: 26px 10px;">
         <span class="badge-amber" style="margin-bottom: 12px;">🔐 Passwordless Google Authentication</span>
         <h1 style="color: var(--blue-dark); font-size: 1.7rem; margin-bottom: 8px;">
-          Teacher Sign Up & Profile Login
+          Teacher Sign Up, Profile &amp; Vacancy Portal
         </h1>
-        <p style="color: var(--text-muted); max-width: 540px; margin: 0 auto 24px; font-size: 0.95rem;">
-          Sign in directly with your <strong>Google Account</strong> (no Login ID or Password needed).
-          Your email is automatically verified and connected to your Teacher Profile.
+        <p style="color: var(--text-muted); max-width: 560px; margin: 0 auto 24px; font-size: 0.95rem;">
+          Sign in directly with your <strong>Google Account</strong>. Your Teacher ID &amp; saved profile details will be used automatically to apply for vacancies.
         </p>
 
         <button type="button" id="googleSignInBtn" class="btn btn-google" onclick="handleGoogleSignIn()">
@@ -237,7 +329,7 @@
       <!-- STEP 2: LOADING STATE                                           -->
       <!-- =============================================================== -->
       <div id="viewLoading" style="display: none; text-align: center; padding: 45px 10px;">
-        <h3 style="color: var(--blue-dark); margin-bottom: 8px;">⏳ Verifying Email & Loading Teacher Profile...</h3>
+        <h3 style="color: var(--blue-dark); margin-bottom: 8px;">⏳ Verifying Email &amp; Loading Teacher Profile...</h3>
         <p style="color: var(--text-muted); font-size: 0.92rem;">Please wait while we check your Teacher ID record.</p>
       </div>
 
@@ -246,51 +338,26 @@
       <!-- =============================================================== -->
       <div id="viewCreateProfile" style="display: none;">
         <div class="upload-notice" style="background: var(--blue-light-bg); border-color: var(--blue-primary); color: var(--blue-dark);">
-          👋 Welcome! No Teacher ID exists yet for your Google email. Complete this form once to create your Teacher Profile.
-          <strong>(Note: Once submitted, profile & internal data can only be updated by administration.)</strong>
+          👋 Welcome! No Teacher ID exists yet for your Google email. Complete this form once to create your Teacher Profile and unlock <strong>Vacancy For Me</strong>.
         </div>
 
         <h2 style="color: var(--blue-dark); font-size: 1.35rem; margin-bottom: 16px;">Create Teacher Profile</h2>
 
         <form id="createProfileForm" onsubmit="handleCreateProfileSubmit(event)">
           <div class="form-grid-2">
-            <div class="form-group">
-              <label>Teacher Name *</label>
-              <input type="text" id="cName" placeholder="e.g. Ramesh Adhikari" required />
-            </div>
-            <div class="form-group">
-              <label>Verified Email (From Google) *</label>
-              <input type="email" id="cEmail" readonly required />
-            </div>
-            <div class="form-group">
-              <label>Phone Number (WhatsApp) *</label>
-              <input type="tel" id="cPhone" placeholder="e.g. 98XXXXXXXX" required />
-            </div>
-            <div class="form-group">
-              <label>Citizenship Number *</label>
-              <input type="text" id="cCitizenship" placeholder="e.g. 39-01-75-01234" required />
-            </div>
-            <div class="form-group">
-              <label>Parents Name *</label>
-              <input type="text" id="cParentsName" placeholder="Father's / Mother's / Guardian's Name" required />
-            </div>
-            <div class="form-group">
-              <label>Parents Info (Contact / Address / Relation) *</label>
-              <input type="text" id="cParentsInfo" placeholder="e.g. Father - 98XXXXXXXX, Lamachaur-16" required />
-            </div>
-            <div class="form-group">
-              <label>Qualification *</label>
-              <input type="text" id="cQualification" placeholder="e.g. B.Sc Physics, 3 Years Experience" required />
-            </div>
-            <div class="form-group">
-              <label>Subject You Can Teach *</label>
-              <input type="text" id="cSubjects" placeholder="e.g. SEE Math, +2 Physics, Grade 1-8 All" required />
-            </div>
+            <div class="form-group"><label>Teacher Name *</label><input type="text" id="cName" placeholder="e.g. Ramesh Adhikari" required /></div>
+            <div class="form-group"><label>Verified Email (From Google) *</label><input type="email" id="cEmail" readonly required /></div>
+            <div class="form-group"><label>Phone Number (WhatsApp) *</label><input type="tel" id="cPhone" placeholder="e.g. 98XXXXXXXX" required /></div>
+            <div class="form-group"><label>Citizenship Number *</label><input type="text" id="cCitizenship" placeholder="e.g. 39-01-75-01234" required /></div>
+            <div class="form-group"><label>Parents Name *</label><input type="text" id="cParentsName" placeholder="Father's / Mother's / Guardian's Name" required /></div>
+            <div class="form-group"><label>Parents Info (Contact / Address / Relation) *</label><input type="text" id="cParentsInfo" placeholder="e.g. Father - 98XXXXXXXX, Lamachaur-16" required /></div>
+            <div class="form-group"><label>Qualification *</label><input type="text" id="cQualification" placeholder="e.g. B.Sc Physics, 3 Years Experience" required /></div>
+            <div class="form-group"><label>Subject You Can Teach *</label><input type="text" id="cSubjects" placeholder="e.g. SEE Math, +2 Physics, Grade 1-8 All" required /></div>
           </div>
 
           <div class="form-group">
             <label>Vacancy Apply (Code or Area Preference)</label>
-            <input type="text" id="cVacancy" placeholder="e.g. PHT-V12 or General Registration" />
+            <input type="text" id="cVacancy" placeholder="e.g. VAC-101 or General Registration" />
           </div>
 
           <!-- Satellite Map Picker -->
@@ -348,14 +415,14 @@
           </div>
 
           <button type="submit" id="createSubmitBtn" class="btn btn-blue-solid" style="width: 100%; font-size: 1rem;">
-            ✅ Create My Teacher Profile & Save
+            ✅ Create My Teacher Profile &amp; Save
           </button>
           <div id="createStatus" class="status-alert"></div>
         </form>
       </div>
 
       <!-- =============================================================== -->
-      <!-- STEP 3B: READ-ONLY TEACHER PROFILE (ALL 18 SHEET COLUMNS)       -->
+      <!-- STEP 3B: READ-ONLY TEACHER PROFILE + VACANCY FOR ME SECTION     -->
       <!-- =============================================================== -->
       <div id="viewProfile" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid var(--blue-soft-border); padding-bottom: 14px;">
@@ -365,13 +432,13 @@
             <h2 style="color: var(--blue-dark); margin-top: 6px;" id="pWelcomeHeading">Teacher Profile</h2>
           </div>
           <div style="font-size: 0.82rem; font-weight: 700; color: var(--dark-yellow); background: var(--dark-yellow-bg); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--dark-yellow-mid);">
-            🔒 Read-Only View — Contact office (9768006667) for any updates
+            🔒 Read-Only Profile — Office: 9768006667
           </div>
         </div>
 
         <div class="profile-grid">
           <div class="info-panel">
-            <h4>👤 Teacher & Parents Details</h4>
+            <h4>👤 Teacher &amp; Parents Details</h4>
             <div class="kv-row"><span>Serial number</span><span id="vSerial">-</span></div>
             <div class="kv-row"><span>Date</span><span id="vDate">-</span></div>
             <div class="kv-row"><span>Teacher name</span><span id="vName">-</span></div>
@@ -383,10 +450,10 @@
           </div>
 
           <div class="info-panel">
-            <h4>📚 Teaching, Status & Internal Records</h4>
+            <h4>📚 Teaching, Status &amp; Applied Vacancies</h4>
             <div class="kv-row"><span>Qualification</span><span id="vQual">-</span></div>
             <div class="kv-row"><span>Subject you can teach</span><span id="vSubjects">-</span></div>
-            <div class="kv-row"><span>Vacancy apply</span><span id="vVacancy">-</span></div>
+            <div class="kv-row"><span>Applied Vacancies</span><span id="vVacancy" style="color: var(--blue-primary);">-</span></div>
             <div class="kv-row"><span>Agreement</span><span id="vAgreement">-</span></div>
             <div class="kv-row"><span>Payment</span><span id="vPayment" style="color: var(--dark-yellow);">-</span></div>
             <div class="kv-row"><span>Payment message</span><span id="vPayMsg">-</span></div>
@@ -394,6 +461,47 @@
             <div class="kv-row"><span>Notes</span><span id="vNotes">-</span></div>
           </div>
         </div>
+
+        <!-- Applied Vacancies Chips Stored in Profile -->
+        <div class="info-panel" style="margin-top: 20px;">
+          <h4>📌 Vacancies Applied From Your Profile</h4>
+          <div id="vAppliedChips" style="margin-top: 6px;"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VACANCY FOR ME SECTION (NO MANUAL FORM - USES TEACHER PROFILE)  -->
+        <!-- =============================================================== -->
+        <section id="vacancyForMeSection" class="vfm-section">
+          <div class="vfm-header">
+            <div>
+              <span class="badge-amber">🎯 Matched With Your Profile</span>
+              <h3 style="color: var(--blue-dark); font-size: 1.4rem; margin-top: 4px;">Vacancy For Me</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">
+                Click <strong>Apply Now</strong> on any open vacancy — your Teacher Serial ID &amp; Google-verified profile details are submitted automatically.
+              </p>
+            </div>
+            <button type="button" class="btn btn-blue-border" onclick="loadVacanciesForMe()">🔄 Refresh Vacancies</button>
+          </div>
+
+          <div class="vfm-filters">
+            <input type="text" id="vfmSearch" placeholder="🔍 Search location, code, salary, qualification..." oninput="renderVacanciesForMe()">
+            <select id="vfmGender" onchange="renderVacanciesForMe()">
+              <option value="">All Tutor Genders</option>
+              <option value="Any">Any</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+            <select id="vfmMode" onchange="renderVacanciesForMe()">
+              <option value="available">Available Only</option>
+              <option value="matched">Best Match (Qualification / Subject)</option>
+              <option value="all">Show All Vacancies</option>
+            </select>
+          </div>
+
+          <div id="vfmGrid" class="vfm-grid">
+            <p style="color: var(--text-muted);">Loading live vacancies...</p>
+          </div>
+        </section>
 
         <!-- Map Panel -->
         <div class="info-panel" style="margin-top: 20px;">
@@ -413,6 +521,33 @@
 
     </div>
   </div>
+
+  <!-- =============================================================== -->
+  <!-- 1-CLICK APPLY CONFIRMATION MODAL (ZERO MANUAL INPUTS)           -->
+  <!-- =============================================================== -->
+  <div class="modal-overlay" id="confirmApplyModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeConfirmModal()" aria-label="Close">×</button>
+      <span class="badge-amber" style="margin-bottom: 8px;">⚡ Apply Using Your Teacher Profile</span>
+      <h3 style="color: var(--blue-dark); margin-bottom: 4px;">Apply for <span id="caCode" style="color: var(--blue-primary);">-</span></h3>
+      <p id="caVacancyMeta" style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;"></p>
+
+      <div class="info-panel" style="padding: 14px; margin-bottom: 16px;">
+        <div class="kv-row"><span>Teacher Serial / ID</span><span id="caSerial">-</span></div>
+        <div class="kv-row"><span>Teacher Name</span><span id="caName">-</span></div>
+        <div class="kv-row"><span>Verified Email</span><span id="caEmail">-</span></div>
+        <div class="kv-row"><span>Phone Number</span><span id="caPhone">-</span></div>
+        <div class="kv-row"><span>Qualification</span><span id="caQual">-</span></div>
+        <div class="kv-row"><span>Subjects</span><span id="caSubjects">-</span></div>
+      </div>
+
+      <button type="button" id="caSubmitBtn" class="btn btn-blue-solid" style="width: 100%; font-size: 0.98rem;" onclick="confirmAndApplyVacancy()">
+        🚀 Confirm &amp; Apply Using My ID
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -481,15 +616,20 @@
   </script>
 
   <script>
-    // =========================================================================
-    // CONNECTED APPS SCRIPT WEB APP URL
-    // =========================================================================
+    // 1) TEACHER PROFILE & AUTH APPS SCRIPT URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwHFplAbywfckJeeVEQQlN-1zGl7cqwuYKx80PpQUwcOm5dUKuWIn52b5s60infX_DTw/exec";
+    // 2) VACANCY DATABASE APPS SCRIPT URL
+    const VACANCY_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwdCNMIkj9WinTbaIK2xvh4VjMa9IF1a1TM390wDHOAcQG3y9OoLACWwCEdNP_70XKU/exec";
+
     const MAX_PHOTO_BYTES = 1048576; // 1 MB
 
     let regMap = null, regMarker = null, isSatellite = true;
     let satLayer, labelsLayer, osmLayer;
     let profileMap = null;
+
+    let currentTeacher = null;
+    let allVacancies = [];
+    let selectedVacancy = null;
 
     function escapeHtml(str) {
       return String(str || "")
@@ -500,6 +640,19 @@
         .replace(/'/g, "&#39;");
     }
 
+    function showToast(msg, isErr = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.background = isErr ? "#dc2626" : "#0f296b";
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 3800);
+    }
+
+    function scrollToVacancyForMe() {
+      const el = document.getElementById("vacancyForMeSection");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
     function showSection(name) {
       document.getElementById("viewLogin").style.display = name === "login" ? "block" : "none";
       document.getElementById("viewLoading").style.display = name === "loading" ? "block" : "none";
@@ -507,10 +660,7 @@
       document.getElementById("viewProfile").style.display = name === "profile" ? "block" : "none";
 
       if (name === "create") {
-        setTimeout(() => {
-          initRegMap();
-          if (regMap) regMap.invalidateSize();
-        }, 150);
+        setTimeout(() => { initRegMap(); if (regMap) regMap.invalidateSize(); }, 150);
       }
       if (name === "profile" && profileMap) {
         setTimeout(() => profileMap.invalidateSize(), 200);
@@ -531,7 +681,6 @@
       const alertEl = document.getElementById("loginAlert");
       alertEl.style.display = "none";
       btn.disabled = true;
-
       try {
         await window.FB.googleSignIn();
       } catch (err) {
@@ -542,22 +691,22 @@
     }
 
     window.onGoogleAuthError = function(err) {
-      const alertEl = document.getElementById("loginAlert");
-      showAlert(alertEl, "error", "❌ " + (err.message || "Google Sign-In failed."));
+      showAlert(document.getElementById("loginAlert"), "error", "❌ " + (err.message || "Google Sign-In failed."));
     };
 
     async function handleGoogleSignOut() {
+      currentTeacher = null;
       await window.FB.signOutUser();
     }
 
     window.onAuthChanged = async function(user) {
       const bar = document.getElementById("userSessionBar");
       if (!user) {
+        currentTeacher = null;
         bar.classList.remove("show");
         showSection("login");
         return;
       }
-
       bar.classList.add("show");
       document.getElementById("barUserEmail").textContent = user.email || "-";
       await loadTeacherFromSheet();
@@ -566,7 +715,6 @@
     async function loadTeacherFromSheet() {
       const user = window.FB?.getCurrentUser();
       if (!user) return showSection("login");
-
       showSection("loading");
 
       try {
@@ -584,9 +732,11 @@
         }
 
         if (result.exists && result.teacher) {
+          currentTeacher = result.teacher;
           renderTeacherProfile(result.teacher);
           showSection("profile");
         } else {
+          currentTeacher = null;
           document.getElementById("cEmail").value = user.email || "";
           if (!document.getElementById("cName").value && user.displayName) {
             document.getElementById("cName").value = user.displayName;
@@ -605,16 +755,9 @@
     function initRegMap() {
       if (regMap) return;
       regMap = L.map("regMap").setView([28.2096, 83.9856], 13);
-      satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 19, attribution: "© Esri Satellite"
-      });
-      labelsLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 19
-      });
-      osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19, attribution: "© OpenStreetMap"
-      });
-
+      satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "© Esri Satellite" });
+      labelsLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 });
+      osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" });
       satLayer.addTo(regMap);
       labelsLayer.addTo(regMap);
       regMap.on("click", (e) => setMapPin(e.latlng.lat, e.latlng.lng));
@@ -626,7 +769,6 @@
       else regMarker = L.marker([lat, lng]).addTo(regMap);
       regMarker.bindPopup("✔ Pinned: " + coordStr).openPopup();
       document.getElementById("cCoords").value = coordStr;
-
       const statusEl = document.getElementById("mapPinStatus");
       statusEl.classList.add("pinned");
       statusEl.textContent = "✔ Location pinned: " + coordStr;
@@ -634,27 +776,21 @@
 
     function toggleMapLayer() {
       if (!regMap) return;
-      if (isSatellite) {
-        regMap.removeLayer(satLayer); regMap.removeLayer(labelsLayer); osmLayer.addTo(regMap);
-      } else {
-        regMap.removeLayer(osmLayer); satLayer.addTo(regMap); labelsLayer.addTo(regMap);
-      }
+      if (isSatellite) { regMap.removeLayer(satLayer); regMap.removeLayer(labelsLayer); osmLayer.addTo(regMap); }
+      else { regMap.removeLayer(osmLayer); satLayer.addTo(regMap); labelsLayer.addTo(regMap); }
       isSatellite = !isSatellite;
     }
 
     function locateUserOnMap() {
       if (!navigator.geolocation) return alert("GPS not supported in this browser.");
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          regMap.setView([pos.coords.latitude, pos.coords.longitude], 16);
-          setMapPin(pos.coords.latitude, pos.coords.longitude);
-        },
+        (pos) => { regMap.setView([pos.coords.latitude, pos.coords.longitude], 16); setMapPin(pos.coords.latitude, pos.coords.longitude); },
         () => alert("Unable to access GPS. Please click directly on the map.")
       );
     }
 
     // =========================================================================
-    // 4-PHOTO VALIDATION (JPG/PNG/WEBP <= 1 MB + Magic Bytes)
+    // 4-PHOTO VALIDATION
     // =========================================================================
     async function checkMagicBytes(file) {
       const buf = await file.slice(0, 12).arrayBuffer();
@@ -662,8 +798,7 @@
       if (b.length < 12) return false;
       if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return true;
       if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return true;
-      if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 &&
-          b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return true;
+      if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return true;
       return false;
     }
 
@@ -671,23 +806,15 @@
       const msgEl = document.getElementById(msgId);
       const file = inputEl.files[0];
       if (!file) { msgEl.textContent = ""; return false; }
-
       if (file.size > MAX_PHOTO_BYTES) {
-        msgEl.style.color = "#b91c1c";
-        msgEl.textContent = `❌ Too large (${(file.size / 1048576).toFixed(2)} MB). Max 1 MB.`;
-        inputEl.value = "";
-        return false;
+        msgEl.style.color = "#b91c1c"; msgEl.textContent = `❌ Too large (${(file.size / 1048576).toFixed(2)} MB). Max 1 MB.`;
+        inputEl.value = ""; return false;
       }
-
       if (!(await checkMagicBytes(file))) {
-        msgEl.style.color = "#b91c1c";
-        msgEl.textContent = "❌ Please upload JPG, PNG, or WEBP photo only.";
-        inputEl.value = "";
-        return false;
+        msgEl.style.color = "#b91c1c"; msgEl.textContent = "❌ Please upload JPG, PNG, or WEBP photo only.";
+        inputEl.value = ""; return false;
       }
-
-      msgEl.style.color = "#15803d";
-      msgEl.textContent = `✔ Ready (${(file.size / 1024).toFixed(0)} KB)`;
+      msgEl.style.color = "#15803d"; msgEl.textContent = `✔ Ready (${(file.size / 1024).toFixed(0)} KB)`;
       return true;
     }
 
@@ -697,7 +824,6 @@
         if (!file) return reject(new Error("Please upload all 4 required photos."));
         if (file.size > MAX_PHOTO_BYTES) return reject(new Error(`"${file.name}" exceeds 1 MB.`));
         if (!(await checkMagicBytes(file))) return reject(new Error(`"${file.name}" is not a valid image.`));
-
         const reader = new FileReader();
         reader.onload = () => resolve({ name: file.name, mimeType: file.type, base64: reader.result.split(",")[1] });
         reader.onerror = reject;
@@ -758,6 +884,7 @@
         const result = await res.json();
 
         if (result.status === "success") {
+          currentTeacher = result.teacher;
           renderTeacherProfile(result.teacher);
           showSection("profile");
         } else {
@@ -771,7 +898,7 @@
     }
 
     // =========================================================================
-    // RENDER READ-ONLY TEACHER PROFILE (ALL 18 COLUMNS + 4 PHOTOS + MAP)
+    // RENDER TEACHER PROFILE + VACANCY FOR ME
     // =========================================================================
     function renderTeacherProfile(t) {
       document.getElementById("pSerialBadge").textContent = "Serial: " + (t.serialNumber || "-");
@@ -788,12 +915,14 @@
 
       document.getElementById("vQual").textContent = t.qualification || "-";
       document.getElementById("vSubjects").textContent = t.subjects || "-";
-      document.getElementById("vVacancy").textContent = t.vacancyApply || "-";
+      document.getElementById("vVacancy").textContent = t.vacancyApply || "None yet";
       document.getElementById("vAgreement").textContent = t.agreement || "-";
       document.getElementById("vPayment").textContent = t.payment || "-";
       document.getElementById("vPayMsg").textContent = t.paymentMessage || "-";
       document.getElementById("vHistory").textContent = t.history || "-";
       document.getElementById("vNotes").textContent = t.notes || "-";
+
+      renderAppliedChips(t.vacancyApply);
 
       // Map
       document.getElementById("vCoordsBadge").textContent = t.coordinates || "Not set";
@@ -814,24 +943,227 @@
       grid.innerHTML = "";
       if (!t.driveImagesRaw) {
         grid.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">No uploaded photos found.</p>`;
+      } else {
+        String(t.driveImagesRaw).split(" || ").forEach((entry) => {
+          const parts = entry.split(" :: ");
+          const label = parts[0] || "Photo";
+          const url = parts.slice(1).join(" :: ") || parts[0];
+          const idMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+          const thumbUrl = idMatch ? `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w600` : url;
+
+          grid.innerHTML += `
+            <div class="photo-item-card">
+              <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(label)}" onerror="this.style.display='none'" />
+              <div class="photo-item-title">${escapeHtml(label)}</div>
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="doc-link-btn">Open in Drive ↗</a>
+            </div>`;
+        });
+      }
+
+      loadVacanciesForMe();
+    }
+
+    function getAppliedCodeList(rawVal) {
+      return String(rawVal || "")
+        .split(/[,|;\n]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function renderAppliedChips(rawVal) {
+      const container = document.getElementById("vAppliedChips");
+      const items = getAppliedCodeList(rawVal);
+      if (!items.length) {
+        container.innerHTML = `<span style="color:var(--text-muted);font-size:0.9rem;">No vacancies applied yet. Choose a vacancy in <strong>Vacancy For Me</strong> below!</span>`;
+        return;
+      }
+      container.innerHTML = items.map(code => `<span class="applied-chip">✔ ${escapeHtml(code)}</span>`).join("");
+    }
+
+    // =========================================================================
+    // VACANCY FOR ME (FETCH FROM VACANCY SHEET + APPLY USING TEACHER PROFILE)
+    // =========================================================================
+    async function loadVacanciesForMe() {
+      const grid = document.getElementById("vfmGrid");
+      grid.innerHTML = "<p style='color:var(--text-muted);'>Loading open vacancies...</p>";
+      try {
+        const res = await fetch(VACANCY_SCRIPT_URL + "?action=getPublicVacancies");
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || "Failed to fetch vacancies.");
+        allVacancies = json.data || [];
+        renderVacanciesForMe();
+      } catch (err) {
+        grid.innerHTML = `<p style='color:#dc2626;'>Could not load vacancies: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function isProfileMatch(v) {
+      if (!currentTeacher) return false;
+      const qual = String(currentTeacher.qualification || "").toLowerCase();
+      const subj = String(currentTeacher.subjects || "").toLowerCase();
+      const vQual = String(v.minQualification || "").toLowerCase();
+      const vLoc = String(v.location || "").toLowerCase();
+      const pInfo = String(currentTeacher.parentsInfo || "").toLowerCase();
+
+      const words = (qual + " " + subj + " " + pInfo).split(/[\s,.-]+/).filter(w => w.length > 2);
+      return words.some(w => vQual.includes(w) || vLoc.includes(w));
+    }
+
+    function renderVacanciesForMe() {
+      const q = document.getElementById("vfmSearch").value.toLowerCase();
+      const g = document.getElementById("vfmGender").value.toLowerCase();
+      const mode = document.getElementById("vfmMode").value;
+      const appliedSet = new Set(getAppliedCodeList(currentTeacher?.vacancyApply).map(s => s.toUpperCase()));
+
+      const filtered = allVacancies.filter(v => {
+        const matchQ =
+          v.vacancyCode.toLowerCase().includes(q) ||
+          v.location.toLowerCase().includes(q) ||
+          v.salary.toLowerCase().includes(q) ||
+          v.minQualification.toLowerCase().includes(q);
+        const matchG = !g || v.tutorGender.toLowerCase() === g;
+        const isBooked = v.status.toLowerCase() === "booked";
+        if (mode === "available" && isBooked) return false;
+        if (mode === "matched" && (isBooked || !isProfileMatch(v))) return false;
+        return matchQ && matchG;
+      });
+
+      const grid = document.getElementById("vfmGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted);">No matching vacancies found right now.</p>`;
         return;
       }
 
-      String(t.driveImagesRaw).split(" || ").forEach((entry) => {
-        const parts = entry.split(" :: ");
-        const label = parts[0] || "Photo";
-        const url = parts.slice(1).join(" :: ") || parts[0];
-        const idMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-        const thumbUrl = idMatch ? `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w600` : url;
+      grid.innerHTML = filtered.map(v => {
+        const isBooked = v.status.toLowerCase() === "booked";
+        const isApplied = appliedSet.has(v.vacancyCode.toUpperCase());
+        const matched = !isBooked && isProfileMatch(v);
 
-        grid.innerHTML += `
-          <div class="photo-item-card">
-            <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(label)}" onerror="this.style.display='none'" />
-            <div class="photo-item-title">${escapeHtml(label)}</div>
-            <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="doc-link-btn">Open in Drive ↗</a>
-          </div>
-        `;
-      });
+        let btnText = "Apply Now Using My Profile →";
+        let disabled = false;
+        if (isBooked) { btnText = "Already Booked"; disabled = true; }
+        else if (isApplied) { btnText = "✔ Applied (Stored in Profile)"; disabled = true; }
+
+        return `
+          <article class="vfm-card ${isBooked ? 'booked' : ''} ${matched ? 'matched' : ''}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="vfm-code">${escapeHtml(v.vacancyCode)}</span>
+                ${matched ? '<span class="vfm-match-pill">⭐ Suggested For You</span>' : ''}
+                <span class="${isBooked ? 'vfm-booked-pill' : 'badge-verified'}" style="font-size:0.74rem;">
+                  ${isBooked ? 'Booked' : '● Available'}
+                </span>
+              </div>
+              <h4 style="color:var(--blue-dark);margin-top:10px;font-size:1.05rem;">📍 ${escapeHtml(v.location)}</h4>
+              <div class="vfm-rows">
+                <div class="vfm-row"><span>💰 Salary</span><span style="color:#15803d;">${escapeHtml(v.salary)}</span></div>
+                <div class="vfm-row"><span>⏰ Time</span><span>${escapeHtml(v.time)}</span></div>
+                <div class="vfm-row"><span>⏳ Duration</span><span>${escapeHtml(v.duration)}</span></div>
+                <div class="vfm-row"><span>👥 Students</span><span>${escapeHtml(v.numStudents)}</span></div>
+                <div class="vfm-row"><span>👤 Tutor Gender</span><span>${escapeHtml(v.tutorGender)}</span></div>
+                <div class="vfm-row"><span>🎓 Min. Qual.</span><span>${escapeHtml(v.minQualification)}</span></div>
+                <div class="vfm-row"><span>📝 Applicants</span><span>${v.applicantCount}</span></div>
+              </div>
+            </div>
+            <button type="button" class="btn ${isApplied ? 'btn-blue-border' : 'btn-blue-solid'}" style="width:100%;" ${disabled ? 'disabled' : ''} onclick="openConfirmApply('${escapeHtml(v.vacancyCode)}')">
+              ${btnText}
+            </button>
+          </article>`;
+      }).join("");
+    }
+
+    function openConfirmApply(code) {
+      if (!currentTeacher) return showToast("Please sign in and create your Teacher Profile first.", true);
+      selectedVacancy = allVacancies.find(v => v.vacancyCode === code);
+      if (!selectedVacancy) return;
+
+      document.getElementById("caCode").textContent = selectedVacancy.vacancyCode;
+      document.getElementById("caVacancyMeta").textContent =
+        `📍 ${selectedVacancy.location} • 💰 ${selectedVacancy.salary} • ⏰ ${selectedVacancy.time}`;
+
+      document.getElementById("caSerial").textContent = currentTeacher.serialNumber || "-";
+      document.getElementById("caName").textContent = currentTeacher.teacherName || "-";
+      document.getElementById("caEmail").textContent = currentTeacher.email || "-";
+      document.getElementById("caPhone").textContent = currentTeacher.phoneNumber || "-";
+      document.getElementById("caQual").textContent = currentTeacher.qualification || "-";
+      document.getElementById("caSubjects").textContent = currentTeacher.subjects || "-";
+
+      document.getElementById("confirmApplyModal").classList.add("show");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmApplyModal").classList.remove("show");
+    }
+
+    window.addEventListener("click", (e) => {
+      if (e.target === document.getElementById("confirmApplyModal")) closeConfirmModal();
+    });
+
+    async function confirmAndApplyVacancy() {
+      if (!currentTeacher || !selectedVacancy) return;
+      const btn = document.getElementById("caSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting Application...";
+
+      try {
+        // 1. Submit to Vacancy Apps Script using Profile details (NO manual form)
+        const vRes = await fetch(VACANCY_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "applyVacancy",
+            data: {
+              vacancyCode: selectedVacancy.vacancyCode,
+              serialNumber: currentTeacher.serialNumber,
+              teacherName: currentTeacher.teacherName,
+              email: currentTeacher.email,
+              phoneNumber: currentTeacher.phoneNumber,
+              qualification: currentTeacher.qualification,
+              subjects: currentTeacher.subjects,
+              coordinates: currentTeacher.coordinates
+            }
+          })
+        });
+        const vJson = await vRes.json();
+        if (!vJson.ok) throw new Error(vJson.error || "Application failed.");
+
+        // 2. Store applied vacancy code in Profile state immediately
+        const code = selectedVacancy.vacancyCode;
+        const existingList = getAppliedCodeList(currentTeacher.vacancyApply);
+        if (!existingList.some(c => c.toUpperCase() === code.toUpperCase())) {
+          existingList.push(code);
+        }
+        currentTeacher.vacancyApply = existingList.join(", ");
+        document.getElementById("vVacancy").textContent = currentTeacher.vacancyApply;
+        renderAppliedChips(currentTeacher.vacancyApply);
+
+        // 3. Also send to Teacher Profile Apps Script so it saves into the Teacher Sheet's "Vacancy apply" column
+        try {
+          const idToken = await window.FB.getIdToken(true);
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "teacher_record_vacancy",
+              idToken,
+              vacancyCode: code,
+              vacancyLocation: selectedVacancy.location,
+              vacancySalary: selectedVacancy.salary
+            })
+          });
+        } catch (syncErr) {
+          console.warn("Teacher sheet vacancy sync pending:", syncErr);
+        }
+
+        closeConfirmModal();
+        showToast("✅ " + vJson.data.message);
+        await loadVacanciesForMe();
+      } catch (err) {
+        showToast("❌ " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Confirm & Apply Using My ID";
+      }
     }
   </script>
 </body>
