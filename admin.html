@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | Pokhara Home Tuition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    :root {
+      --blue-dark: #0f296b;
+      --blue-primary: #1d4ed8;
+      --blue-light-bg: #eff6ff;
+      --blue-soft-border: #bfdbfe;
+      --white: #ffffff;
+      --dark-yellow: #b45309;
+      --dark-yellow-mid: #d97706;
+      --dark-yellow-bg: #fef3c7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --shadow-sm: 0 4px 12px rgba(29, 78, 216, 0.08);
+      --shadow-md: 0 10px 25px rgba(15, 41, 107, 0.14);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, var(--blue-light-bg) 0%, var(--white) 50%, var(--blue-light-bg) 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 20px 0 60px;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: 94%; max-width: 1260px; margin: 0 auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; font-weight: 600; font-size: 0.88rem; border-radius: 8px;
+      cursor: pointer; transition: 0.2s; font-family: inherit;
+    }
+    .btn-blue-border { background: var(--white); color: var(--blue-primary); border: 2px solid var(--blue-primary); }
+    .btn-blue-border:hover:not(:disabled) { background: var(--blue-primary); color: var(--white); }
+    .btn-blue-solid { background: var(--blue-primary); color: var(--white); border: 2px solid var(--blue-primary); }
+    .btn-blue-solid:hover:not(:disabled) { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .btn-yellow-accent { background: var(--dark-yellow-mid); color: var(--white); border: 2px solid var(--dark-yellow); }
+    .btn-yellow-accent:hover:not(:disabled) { background: var(--dark-yellow); }
+    .btn-danger { background: #dc2626; color: var(--white); border: 2px solid #b91c1c; }
+    .btn-danger:hover:not(:disabled) { background: #991b1b; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .top-action-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand-title { font-size: 1.3rem; font-weight: 800; color: var(--blue-dark); }
+    .contact-pill {
+      background: var(--white); border: 1.5px solid var(--blue-soft-border); padding: 8px 16px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: var(--blue-dark);
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+
+    .portal-card {
+      background: var(--white); border: 2px solid var(--blue-soft-border); border-top: 5px solid var(--dark-yellow-mid);
+      border-radius: 16px; padding: 26px; box-shadow: var(--shadow-md);
+    }
+
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px;
+      background: var(--blue-light-bg); padding: 6px; border-radius: 10px; border: 1px solid var(--blue-soft-border);
+    }
+    .mode-btn {
+      padding: 9px; border: none; border-radius: 7px; font-family: inherit; font-weight: 700;
+      font-size: 0.85rem; cursor: pointer; background: transparent; color: var(--blue-dark);
+    }
+    .mode-btn.active { background: var(--blue-primary); color: var(--white); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .stat-card {
+      background: var(--blue-light-bg); border: 1.5px solid var(--blue-soft-border); border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .stat-card .label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+    .stat-card .val { font-size: 1.5rem; font-weight: 800; color: var(--blue-dark); }
+
+    .toolbar-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .search-input {
+      flex: 1; min-width: 240px; padding: 10px 14px; border: 1.5px solid var(--blue-soft-border);
+      border-radius: 8px; font-family: inherit; font-size: 0.92rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--blue-primary); }
+
+    .table-wrap { overflow-x: auto; border: 1.5px solid var(--blue-soft-border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 0.86rem; }
+    th {
+      background: var(--blue-dark); color: var(--white); text-align: left;
+      padding: 12px 10px; font-weight: 700; white-space: nowrap;
+    }
+    td { padding: 11px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    tr:hover td { background: var(--blue-light-bg); }
+
+    .badge-amber {
+      display: inline-block; background: var(--dark-yellow-bg); color: var(--dark-yellow);
+      border: 1px solid #f59e0b; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+    .badge-verified {
+      display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px); z-index: 2000; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: var(--white); border: 2.5px solid var(--blue-primary); border-top: 6px solid var(--dark-yellow-mid);
+      border-radius: 16px; max-width: 960px; width: 100%; padding: 26px; position: relative;
+      box-shadow: 0 22px 50px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+      background: var(--blue-light-bg); border: 1.5px solid var(--blue-primary); color: var(--blue-dark);
+      font-weight: 700; cursor: pointer; font-size: 1.15rem;
+    }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: var(--blue-dark); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 9px 11px; border: 1.5px solid var(--blue-soft-border);
+      border-radius: 8px; font-family: inherit; font-size: 0.88rem; outline: none; background: var(--white);
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--blue-primary); }
+
+    .info-panel {
+      background: var(--blue-light-bg); border: 1.5px solid var(--blue-soft-border);
+      border-radius: 12px; padding: 16px;
+    }
+    .info-panel h4 { color: var(--blue-dark); margin-bottom: 10px; border-bottom: 2px solid var(--dark-yellow-mid); padding-bottom: 5px; }
+    .kv-row {
+      display: flex; justify-content: space-between; gap: 10px; padding: 6px 0;
+      border-bottom: 1px dashed var(--blue-soft-border); font-size: 0.86rem;
+    }
+    .kv-row span:first-child { color: var(--text-muted); font-weight: 600; }
+    .kv-row span:last-child { color: var(--blue-dark); font-weight: 700; text-align: right; word-break: break-word; }
+
+    .photo-gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
+    .photo-item-card {
+      background: var(--white); border: 1.5px solid var(--blue-soft-border); border-radius: 10px;
+      padding: 8px; text-align: center;
+    }
+    .photo-item-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; margin-bottom: 6px; background: #f8fafc; }
+    .doc-link-btn {
+      display: inline-block; padding: 4px 9px; background: var(--blue-light-bg);
+      border: 1px solid var(--blue-primary); color: var(--blue-primary); border-radius: 6px; font-size: 0.75rem; font-weight: 700;
+    }
+
+    #viewProfileMap, #editMap { width: 100%; height: 240px; border-radius: 10px; border: 1.5px solid var(--blue-primary); z-index: 1; }
+
+    .status-alert { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; }
+    .status-alert.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status-alert.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .status-alert.info { display: block; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+    @media (max-width: 820px) {
+      .stats-row, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+      .photo-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-action-row">
+      <div class="brand-title">🛡️ Pokhara Home Tuition — Admin Portal</div>
+      <div class="contact-pill">
+        <a href="index.html" style="color: var(--blue-primary); font-weight: 700; text-decoration: underline;">← Teacher Portal</a>
+        <span>|</span>
+        <span>📞 9768006667</span>
+      </div>
+    </div>
+
+    <div class="portal-card">
+
+      <!-- =============================================================== -->
+      <!-- ADMIN LOGIN BOX                                                 -->
+      <!-- =============================================================== -->
+      <div id="adminLoginBox" style="max-width: 460px; margin: 16px auto;">
+        <h2 style="color: var(--blue-dark); text-align: center; margin-bottom: 6px;">Admin Authentication</h2>
+        <p style="font-size: 0.88rem; color: var(--text-muted); text-align: center; margin-bottom: 16px;">
+          Sign in to open any Teacher ID profile, manage internal notes/payments, or create teacher records.
+        </p>
+
+        <div class="mode-switch">
+          <button type="button" id="admModePass" class="mode-btn active" onclick="setAdminLoginMode('passcode')">🔑 Admin Passcode</button>
+          <button type="button" id="admModeGoogle" class="mode-btn" onclick="setAdminLoginMode('google')">📧 Admin Google</button>
+        </div>
+
+        <form id="passcodeLoginForm" onsubmit="loginWithPasscode(event)">
+          <div class="form-group">
+            <label>Enter Admin Passcode *</label>
+            <input type="password" id="adminPassInput" placeholder="Enter secret passcode" required />
+          </div>
+          <button type="submit" id="passLoginBtn" class="btn btn-blue-solid" style="width: 100%;">🔓 Login to Admin Dashboard</button>
+        </form>
+
+        <div id="googleLoginWrap" style="display: none; text-align: center;">
+          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">
+            Only emails listed in <code>ADMIN_EMAILS</code> inside <code>Code.gs</code> are allowed.
+          </p>
+          <button type="button" id="adminGoogleBtn" class="btn btn-blue-solid" style="width: 100%;" onclick="loginWithAdminGoogle()">
+            📧 Sign in with Admin Google Account
+          </button>
+        </div>
+
+        <div id="adminLoginStatus" class="status-alert"></div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- ADMIN DASHBOARD                                                 -->
+      <!-- =============================================================== -->
+      <div id="adminDashboard" style="display: none;">
+        <div class="toolbar-row" style="border-bottom: 2px solid var(--blue-soft-border); padding-bottom: 14px;">
+          <div>
+            <span class="badge-verified">🛡️ Admin Connected</span>
+            <span id="adminIdentityLabel" style="font-size: 0.86rem; font-weight: 700; color: var(--blue-dark); margin-left: 8px;"></span>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-yellow-accent" onclick="openCreateModal()">+ Create New Teacher</button>
+            <button type="button" class="btn btn-blue-border" onclick="refreshTeachers()">🔄 Refresh Sheet</button>
+            <button type="button" class="btn btn-danger" onclick="adminLogout()">Logout</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="label">Total Registered Teachers</div>
+            <div class="val" id="statTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Paid / Verified Payment</div>
+            <div class="val" id="statPaid">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Pending / Unpaid</div>
+            <div class="val" id="statUnpaid">0</div>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search by Serial No, Teacher Name, Email, Phone, Citizenship No, or Subject..." oninput="renderTeachersTable()" />
+        </div>
+
+        <div id="dashboardStatus" class="status-alert" style="margin-bottom: 14px;"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Serial No</th>
+                <th>Date</th>
+                <th>Teacher Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Citizenship No</th>
+                <th>Payment</th>
+                <th>Actions (Open Profile / Edit)</th>
+              </tr>
+            </thead>
+            <tbody id="teachersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: OPEN TEACHER PROFILE (ADMIN IMPERSONATION / FULL VIEW)       -->
+  <!-- ===================================================================== -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('profileModal')">×</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-right: 34px; margin-bottom: 14px;">
+        <div>
+          <span class="badge-amber" id="mpSerial">Serial: -</span>
+          <h3 style="color: var(--blue-dark); margin-top: 4px;" id="mpTitle">Teacher Profile View</h3>
+        </div>
+        <button type="button" class="btn btn-yellow-accent btn-sm" id="mpEditShortcutBtn">✏️ Edit All Data</button>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="info-panel">
+          <h4>👤 Teacher & Parents Details</h4>
+          <div class="kv-row"><span>Serial number</span><span id="mp_serial">-</span></div>
+          <div class="kv-row"><span>Date</span><span id="mp_date">-</span></div>
+          <div class="kv-row"><span>Teacher name</span><span id="mp_name">-</span></div>
+          <div class="kv-row"><span>Email</span><span id="mp_email">-</span></div>
+          <div class="kv-row"><span>Phone number</span><span id="mp_phone">-</span></div>
+          <div class="kv-row"><span>Citizenship number</span><span id="mp_citizen">-</span></div>
+          <div class="kv-row"><span>Parents name</span><span id="mp_parentsName">-</span></div>
+          <div class="kv-row"><span>Parents info</span><span id="mp_parentsInfo">-</span></div>
+        </div>
+
+        <div class="info-panel">
+          <h4>📚 Internal & Academic Records</h4>
+          <div class="kv-row"><span>Qualification</span><span id="mp_qual">-</span></div>
+          <div class="kv-row"><span>Subject you can teach</span><span id="mp_subjects">-</span></div>
+          <div class="kv-row"><span>Vacancy apply</span><span id="mp_vacancy">-</span></div>
+          <div class="kv-row"><span>Agreement</span><span id="mp_agreement">-</span></div>
+          <div class="kv-row"><span>Payment</span><span id="mp_payment">-</span></div>
+          <div class="kv-row"><span>Payment message</span><span id="mp_payMsg">-</span></div>
+          <div class="kv-row"><span>History</span><span id="mp_history">-</span></div>
+          <div class="kv-row"><span>Notes</span><span id="mp_notes">-</span></div>
+        </div>
+      </div>
+
+      <div class="info-panel" style="margin-top: 14px;">
+        <h4>🛰️ Location Map Coordinate: <span id="mp_coords" style="color: var(--blue-primary);">-</span></h4>
+        <div id="viewProfileMap"></div>
+      </div>
+
+      <div class="info-panel" style="margin-top: 14px;">
+        <h4>🖼️ Uploaded Images in Google Drive</h4>
+        <div id="mpPhotosGrid" class="photo-gallery-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: EDIT OR CREATE TEACHER (ALL 18 COLUMNS + DRIVE PHOTOS)       -->
+  <!-- ===================================================================== -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('editModal')">×</button>
+      <h3 style="color: var(--blue-dark); margin-bottom: 14px;" id="editModalTitle">Edit Teacher Record</h3>
+
+      <form id="adminTeacherForm" onsubmit="saveTeacherForm(event)">
+        <input type="hidden" id="fMode" value="edit" />
+        <input type="hidden" id="fRowIndex" />
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>1. Serial number</label>
+            <input type="text" id="fSerial" placeholder="Auto if empty" />
+          </div>
+          <div class="form-group">
+            <label>2. Date</label>
+            <input type="text" id="fDate" placeholder="YYYY-MM-DD HH:mm" />
+          </div>
+          <div class="form-group">
+            <label>3. Teacher name *</label>
+            <input type="text" id="fName" required />
+          </div>
+          <div class="form-group">
+            <label>4. Email *</label>
+            <input type="email" id="fEmail" required />
+          </div>
+          <div class="form-group">
+            <label>5. Phone number</label>
+            <input type="text" id="fPhone" />
+          </div>
+          <div class="form-group">
+            <label>6. Vacancy apply</label>
+            <input type="text" id="fVacancy" />
+          </div>
+          <div class="form-group">
+            <label>7. Payment message</label>
+            <input type="text" id="fPayMsg" placeholder="e.g. Received via eSewa" />
+          </div>
+          <div class="form-group">
+            <label>8. Agreement</label>
+            <input type="text" id="fAgreement" />
+          </div>
+          <div class="form-group">
+            <label>9. Parents name</label>
+            <input type="text" id="fParentsName" />
+          </div>
+          <div class="form-group">
+            <label>10. Citizenship number</label>
+            <input type="text" id="fCitizen" />
+          </div>
+          <div class="form-group">
+            <label>11. Qualification</label>
+            <input type="text" id="fQual" />
+          </div>
+          <div class="form-group">
+            <label>12. Subject you can teach</label>
+            <input type="text" id="fSubjects" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>17. Payment</label>
+            <input type="text" id="fPayment" placeholder="e.g. Unpaid / Paid Rs. 500" />
+          </div>
+          <div class="form-group">
+            <label>18. Parents info</label>
+            <input type="text" id="fParentsInfo" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>15. History <button type="button" class="btn btn-blue-border btn-sm" style="padding: 2px 8px; margin-left: 6px;" onclick="appendHistoryStamp()">+ Add Timestamp</button></label>
+            <textarea id="fHistory" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label>16. Notes (Admin Internal)</label>
+            <textarea id="fNotes" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>13. Location map coordinate (Click map to update pin)</label>
+          <input type="text" id="fCoords" placeholder="28.209600, 83.985600" style="margin-bottom: 8px;" />
+          <div id="editMap"></div>
+        </div>
+
+        <div class="info-panel" style="margin-bottom: 14px;">
+          <h4>14. File in Google Drive Uploaded Images (Optional Replace / Upload, max 1 MB each)</h4>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>1. Teacher Profile Photo</label>
+              <input type="file" id="efTeacher" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <div class="form-group">
+              <label>2. Teaching Qualification Photo</label>
+              <input type="file" id="efQual" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <div class="form-group">
+              <label>3. Citizenship / ID Photo</label>
+              <input type="file" id="efCitizen" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <div class="form-group">
+              <label>4. Signature Photo</label>
+              <input type="file" id="efSign" accept="image/jpeg,image/png,image/webp" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="saveFormBtn" class="btn btn-blue-solid" style="width: 100%; font-size: 0.98rem;">
+          💾 Save Changes to Google Sheet
+        </button>
+        <div id="editStatus" class="status-alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- FIREBASE AUTH (Admin Google Sign-In) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDso2exQleJGgGVoz6fqudw48yjYFHIkVQ",
+      authDomain: "ssht-07.firebaseapp.com",
+      projectId: "ssht-07",
+      storageBucket: "ssht-07.firebasestorage.app",
+      messagingSenderId: "513222191759",
+      appId: "1:513222191759:web:4c4fab80e011b6324e1efa",
+      measurementId: "G-2KZ7BBS132"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    window.AdminFB = {
+      async signInGoogle() {
+        const cred = await signInWithPopup(auth, provider);
+        return { user: cred.user, idToken: await cred.user.getIdToken(true) };
+      },
+      async getIdToken() {
+        if (!auth.currentUser) throw new Error("Google session expired.");
+        return await auth.currentUser.getIdToken(true);
+      },
+      async signOut() {
+        await signOut(auth);
+      }
+    };
+  </script>
+
+  <script>
+    // =========================================================================
+    // CONNECTED APPS SCRIPT WEB APP URL
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwHFplAbywfckJeeVEQQlN-1zGl7cqwuYKx80PpQUwcOm5dUKuWIn52b5s60infX_DTw/exec";
+    const MAX_PHOTO_BYTES = 1048576;
+
+    let adminSession = null;
+    let teachersCache = [];
+    let viewProfileMap = null;
+    let editMap = null, editMarker = null;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showAlert(el, type, msg) {
+      el.className = "status-alert " + type;
+      el.style.display = "block";
+      el.textContent = msg;
+    }
+
+    function setAdminLoginMode(mode) {
+      const isPass = mode === "passcode";
+      document.getElementById("admModePass").classList.toggle("active", isPass);
+      document.getElementById("admModeGoogle").classList.toggle("active", !isPass);
+      document.getElementById("passcodeLoginForm").style.display = isPass ? "block" : "none";
+      document.getElementById("googleLoginWrap").style.display = isPass ? "none" : "block";
+      document.getElementById("adminLoginStatus").style.display = "none";
+    }
+
+    async function getAdminAuthPayload() {
+      if (!adminSession) throw new Error("Not authenticated.");
+      if (adminSession.type === "google") {
+        const idToken = await window.AdminFB.getIdToken();
+        return { adminAuthType: "google", idToken };
+      }
+      return { adminAuthType: "passcode", adminPasscode: adminSession.passcode };
+    }
+
+    // =========================================================================
+    // ADMIN LOGIN HANDLERS
+    // =========================================================================
+    async function loginWithPasscode(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById("adminLoginStatus");
+      const btn = document.getElementById("passLoginBtn");
+      const passcode = document.getElementById("adminPassInput").value;
+
+      btn.disabled = true;
+      showAlert(statusEl, "info", "⏳ Verifying Admin Passcode...");
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "admin_login",
+            adminAuthType: "passcode",
+            adminPasscode: passcode
+          })
+        });
+        const result = await res.json();
+        if (result.status !== "success") {
+          return showAlert(statusEl, "error", "❌ " + result.message);
+        }
+
+        adminSession = { type: "passcode", passcode, label: "Passcode Admin" };
+        enterDashboard(result.teachers || []);
+      } catch (err) {
+        showAlert(statusEl, "error", "❌ Network error: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loginWithAdminGoogle() {
+      const statusEl = document.getElementById("adminLoginStatus");
+      const btn = document.getElementById("adminGoogleBtn");
+
+      btn.disabled = true;
+      showAlert(statusEl, "info", "⏳ Signing in with Google & checking admin list...");
+
+      try {
+        const { user, idToken } = await window.AdminFB.signInGoogle();
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "admin_login",
+            adminAuthType: "google",
+            idToken
+          })
+        });
+        const result = await res.json();
+        if (result.status !== "success") {
+          await window.AdminFB.signOut();
+          return showAlert(statusEl, "error", "❌ " + result.message);
+        }
+
+        adminSession = { type: "google", label: user.email };
+        enterDashboard(result.teachers || []);
+      } catch (err) {
+        showAlert(statusEl, "error", "❌ " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function enterDashboard(teachers) {
+      teachersCache = teachers;
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminDashboard").style.display = "block";
+      document.getElementById("adminIdentityLabel").textContent = "Logged in as: " + adminSession.label;
+      renderTeachersTable();
+    }
+
+    async function adminLogout() {
+      if (adminSession?.type === "google" && window.AdminFB) {
+        try { await window.AdminFB.signOut(); } catch (e) {}
+      }
+      adminSession = null;
+      teachersCache = [];
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("adminLoginBox").style.display = "block";
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminLoginStatus").style.display = "none";
+    }
+
+    async function refreshTeachers() {
+      const statusEl = document.getElementById("dashboardStatus");
+      showAlert(statusEl, "info", "🔄 Refreshing data from Google Sheet...");
+      try {
+        const authPayload = await getAdminAuthPayload();
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "admin_list_teachers", ...authPayload })
+        });
+        const result = await res.json();
+        if (result.status === "success") {
+          teachersCache = result.teachers || [];
+          renderTeachersTable();
+          showAlert(statusEl, "success", "✔ Loaded " + teachersCache.length + " teacher record(s).");
+          setTimeout(() => { statusEl.style.display = "none"; }, 2200);
+        } else {
+          showAlert(statusEl, "error", "❌ " + result.message);
+        }
+      } catch (err) {
+        showAlert(statusEl, "error", "❌ " + err.message);
+      }
+    }
+
+    // =========================================================================
+    // TABLE RENDERING & SEARCH
+    // =========================================================================
+    function renderTeachersTable() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("teachersTableBody");
+      tbody.innerHTML = "";
+
+      let paidCount = 0;
+      teachersCache.forEach((t) => {
+        if (/paid|verified|yes|done/i.test(t.payment || "") && !/unpaid/i.test(t.payment || "")) {
+          paidCount++;
+        }
+      });
+      document.getElementById("statTotal").textContent = teachersCache.length;
+      document.getElementById("statPaid").textContent = paidCount;
+      document.getElementById("statUnpaid").textContent = teachersCache.length - paidCount;
+
+      const filtered = teachersCache.filter((t) => {
+        if (!q) return true;
+        return [t.serialNumber, t.teacherName, t.email, t.phoneNumber, t.citizenshipNumber, t.subjects, t.payment]
+          .some((field) => String(field || "").toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 24px; color: var(--text-muted);">No matching teacher records found.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((t) => {
+        const isPaid = /paid|verified|yes|done/i.test(t.payment || "") && !/unpaid/i.test(t.payment || "");
+        const payBadge = isPaid
+          ? `<span class="badge-verified">${escapeHtml(t.payment || "Paid")}</span>`
+          : `<span class="badge-amber">${escapeHtml(t.payment || "Unpaid")}</span>`;
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${escapeHtml(t.serialNumber)}</strong></td>
+            <td>${escapeHtml(t.date)}</td>
+            <td><strong>${escapeHtml(t.teacherName)}</strong></td>
+            <td>${escapeHtml(t.email)}</td>
+            <td>${escapeHtml(t.phoneNumber)}</td>
+            <td>${escapeHtml(t.citizenshipNumber)}</td>
+            <td>${payBadge}</td>
+            <td style="white-space: nowrap;">
+              <button type="button" class="btn btn-blue-solid btn-sm" onclick="openProfileModal('${escapeHtml(t.serialNumber)}')">👁️ Open Profile</button>
+              <button type="button" class="btn btn-yellow-accent btn-sm" onclick="openEditModal('${escapeHtml(t.serialNumber)}')">✏️ Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteTeacher('${escapeHtml(t.serialNumber)}', ${t.rowIndex})">🗑️</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // =========================================================================
+    // MODAL 1: OPEN ANY TEACHER PROFILE (ADMIN VIEW / IMPERSONATE)
+    // =========================================================================
+    function openProfileModal(serialNumber) {
+      const t = teachersCache.find((x) => x.serialNumber === serialNumber);
+      if (!t) return;
+
+      document.getElementById("mpSerial").textContent = "Serial: " + t.serialNumber;
+      document.getElementById("mpTitle").textContent = t.teacherName || "Teacher Profile";
+      document.getElementById("mpEditShortcutBtn").onclick = () => {
+        closeModal("profileModal");
+        openEditModal(t.serialNumber);
+      };
+
+      document.getElementById("mp_serial").textContent = t.serialNumber || "-";
+      document.getElementById("mp_date").textContent = t.date || "-";
+      document.getElementById("mp_name").textContent = t.teacherName || "-";
+      document.getElementById("mp_email").textContent = t.email || "-";
+      document.getElementById("mp_phone").textContent = t.phoneNumber || "-";
+      document.getElementById("mp_citizen").textContent = t.citizenshipNumber || "-";
+      document.getElementById("mp_parentsName").textContent = t.parentsName || "-";
+      document.getElementById("mp_parentsInfo").textContent = t.parentsInfo || "-";
+
+      document.getElementById("mp_qual").textContent = t.qualification || "-";
+      document.getElementById("mp_subjects").textContent = t.subjects || "-";
+      document.getElementById("mp_vacancy").textContent = t.vacancyApply || "-";
+      document.getElementById("mp_agreement").textContent = t.agreement || "-";
+      document.getElementById("mp_payment").textContent = t.payment || "-";
+      document.getElementById("mp_payMsg").textContent = t.paymentMessage || "-";
+      document.getElementById("mp_history").textContent = t.history || "-";
+      document.getElementById("mp_notes").textContent = t.notes || "-";
+      document.getElementById("mp_coords").textContent = t.coordinates || "Not pinned";
+
+      const grid = document.getElementById("mpPhotosGrid");
+      grid.innerHTML = "";
+      if (t.driveImagesRaw) {
+        String(t.driveImagesRaw).split(" || ").forEach((entry) => {
+          const parts = entry.split(" :: ");
+          const label = parts[0] || "Photo";
+          const url = parts.slice(1).join(" :: ") || parts[0];
+          const idMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+          const thumbUrl = idMatch ? `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w600` : url;
+          grid.innerHTML += `
+            <div class="photo-item-card">
+              <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(label)}" onerror="this.style.display='none'" />
+              <div style="font-size:0.78rem; font-weight:700; color:var(--blue-dark); margin-bottom:5px;">${escapeHtml(label)}</div>
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="doc-link-btn">Open ↗</a>
+            </div>
+          `;
+        });
+      } else {
+        grid.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted);">No uploaded photos.</p>`;
+      }
+
+      document.getElementById("profileModal").classList.add("show");
+
+      const parts = String(t.coordinates || "").split(",");
+      const lat = parseFloat(parts[0]) || 28.2096;
+      const lng = parseFloat(parts[1]) || 83.9856;
+      setTimeout(() => {
+        if (viewProfileMap) viewProfileMap.remove();
+        viewProfileMap = L.map("viewProfileMap").setView([lat, lng], 15);
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(viewProfileMap);
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(viewProfileMap);
+        L.marker([lat, lng]).addTo(viewProfileMap).bindPopup(`<b>${escapeHtml(t.teacherName)}</b>`).openPopup();
+      }, 180);
+    }
+
+    // =========================================================================
+    // MODAL 2: EDIT OR CREATE TEACHER
+    // =========================================================================
+    function clearEditFileInputs() {
+      ["efTeacher", "efQual", "efCitizen", "efSign"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+    }
+
+    function openEditModal(serialNumber) {
+      const t = teachersCache.find((x) => x.serialNumber === serialNumber);
+      if (!t) return;
+
+      clearEditFileInputs();
+      document.getElementById("editStatus").style.display = "none";
+      document.getElementById("fMode").value = "edit";
+      document.getElementById("fRowIndex").value = t.rowIndex;
+      document.getElementById("editModalTitle").textContent = "✏️ Edit Teacher (" + t.serialNumber + ")";
+      document.getElementById("saveFormBtn").textContent = "💾 Save Changes to Google Sheet";
+
+      document.getElementById("fSerial").value = t.serialNumber || "";
+      document.getElementById("fDate").value = t.date || "";
+      document.getElementById("fName").value = t.teacherName || "";
+      document.getElementById("fEmail").value = t.email || "";
+      document.getElementById("fPhone").value = t.phoneNumber || "";
+      document.getElementById("fVacancy").value = t.vacancyApply || "";
+      document.getElementById("fPayMsg").value = t.paymentMessage || "";
+      document.getElementById("fAgreement").value = t.agreement || "";
+      document.getElementById("fParentsName").value = t.parentsName || "";
+      document.getElementById("fCitizen").value = t.citizenshipNumber || "";
+      document.getElementById("fQual").value = t.qualification || "";
+      document.getElementById("fSubjects").value = t.subjects || "";
+      document.getElementById("fCoords").value = t.coordinates || "";
+      document.getElementById("fHistory").value = t.history || "";
+      document.getElementById("fNotes").value = t.notes || "";
+      document.getElementById("fPayment").value = t.payment || "";
+      document.getElementById("fParentsInfo").value = t.parentsInfo || "";
+
+      document.getElementById("editModal").classList.add("show");
+      initEditMap(t.coordinates);
+    }
+
+    function openCreateModal() {
+      clearEditFileInputs();
+      document.getElementById("adminTeacherForm").reset();
+      document.getElementById("editStatus").style.display = "none";
+      document.getElementById("fMode").value = "create";
+      document.getElementById("fRowIndex").value = "";
+      document.getElementById("editModalTitle").textContent = "➕ Create New Teacher Record";
+      document.getElementById("saveFormBtn").textContent = "✅ Create Teacher in Google Sheet";
+      document.getElementById("fPayment").value = "Unpaid";
+      document.getElementById("fPayMsg").value = "Pending";
+      document.getElementById("fAgreement").value = "Agreed";
+
+      document.getElementById("editModal").classList.add("show");
+      initEditMap("");
+    }
+
+    function initEditMap(coordsStr) {
+      const parts = String(coordsStr || "").split(",");
+      const lat = parseFloat(parts[0]) || 28.2096;
+      const lng = parseFloat(parts[1]) || 83.9856;
+
+      setTimeout(() => {
+        if (editMap) editMap.remove();
+        editMap = L.map("editMap").setView([lat, lng], coordsStr ? 15 : 13);
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(editMap);
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(editMap);
+
+        editMarker = coordsStr ? L.marker([lat, lng]).addTo(editMap) : null;
+        editMap.on("click", (e) => {
+          const c = `${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
+          document.getElementById("fCoords").value = c;
+          if (editMarker) editMarker.setLatLng([e.latlng.lat, e.latlng.lng]);
+          else editMarker = L.marker([e.latlng.lat, e.latlng.lng]).addTo(editMap);
+        });
+      }, 180);
+    }
+
+    function appendHistoryStamp() {
+      const el = document.getElementById("fHistory");
+      const d = new Date().toISOString().slice(0, 16).replace("T", " ");
+      const prefix = el.value.trim() ? el.value.trim() + " | " : "";
+      el.value = prefix + d + ": ";
+      el.focus();
+    }
+
+    function readOptionalPhoto(inputId) {
+      return new Promise((resolve, reject) => {
+        const file = document.getElementById(inputId).files[0];
+        if (!file) return resolve(null);
+        if (file.size > MAX_PHOTO_BYTES) {
+          return reject(new Error(`"${file.name}" exceeds 1 MB limit.`));
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve({ name: file.name, mimeType: file.type, base64: reader.result.split(",")[1] });
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveTeacherForm(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById("editStatus");
+      const btn = document.getElementById("saveFormBtn");
+      const mode = document.getElementById("fMode").value;
+
+      btn.disabled = true;
+      showAlert(statusEl, "info", "⏳ Saving to Google Sheet & Google Drive...");
+
+      try {
+        const [authPayload, teacherProfilePhoto, qualificationPhoto, citizenshipPhoto, signaturePhoto] = await Promise.all([
+          getAdminAuthPayload(),
+          readOptionalPhoto("efTeacher"),
+          readOptionalPhoto("efQual"),
+          readOptionalPhoto("efCitizen"),
+          readOptionalPhoto("efSign")
+        ]);
+
+        const payload = {
+          action: mode === "create" ? "admin_create_teacher" : "admin_update_teacher",
+          ...authPayload,
+          rowIndex: document.getElementById("fRowIndex").value,
+          serialNumber: document.getElementById("fSerial").value.trim(),
+          date: document.getElementById("fDate").value.trim(),
+          teacherName: document.getElementById("fName").value.trim(),
+          email: document.getElementById("fEmail").value.trim(),
+          phoneNumber: document.getElementById("fPhone").value.trim(),
+          vacancyApply: document.getElementById("fVacancy").value.trim(),
+          paymentMessage: document.getElementById("fPayMsg").value.trim(),
+          agreement: document.getElementById("fAgreement").value.trim(),
+          parentsName: document.getElementById("fParentsName").value.trim(),
+          citizenshipNumber: document.getElementById("fCitizen").value.trim(),
+          qualification: document.getElementById("fQual").value.trim(),
+          subjects: document.getElementById("fSubjects").value.trim(),
+          coordinates: document.getElementById("fCoords").value.trim(),
+          history: document.getElementById("fHistory").value.trim(),
+          notes: document.getElementById("fNotes").value.trim(),
+          payment: document.getElementById("fPayment").value.trim(),
+          parentsInfo: document.getElementById("fParentsInfo").value.trim(),
+          teacherProfilePhoto,
+          qualificationPhoto,
+          citizenshipPhoto,
+          signaturePhoto
+        };
+
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.status === "success") {
+          showAlert(statusEl, "success", "✅ " + result.message);
+          await refreshTeachers();
+          setTimeout(() => closeModal("editModal"), 900);
+        } else {
+          showAlert(statusEl, "error", "❌ " + result.message);
+        }
+      } catch (err) {
+        showAlert(statusEl, "error", "❌ " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteTeacher(serialNumber, rowIndex) {
+      if (!confirm(`Are you sure you want to delete Teacher ${serialNumber} from the Google Sheet?`)) return;
+      const statusEl = document.getElementById("dashboardStatus");
+      showAlert(statusEl, "info", "⏳ Deleting record...");
+
+      try {
+        const authPayload = await getAdminAuthPayload();
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "admin_delete_teacher",
+            ...authPayload,
+            serialNumber,
+            rowIndex
+          })
+        });
+        const result = await res.json();
+        if (result.status === "success") {
+          await refreshTeachers();
+        } else {
+          showAlert(statusEl, "error", "❌ " + result.message);
+        }
+      } catch (err) {
+        showAlert(statusEl, "error", "❌ " + err.message);
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    window.addEventListener("click", (e) => {
+      if (e.target === document.getElementById("profileModal")) closeModal("profileModal");
+      if (e.target === document.getElementById("editModal")) closeModal("editModal");
+    });
+  </script>
+</body>
+</html>
